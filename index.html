@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="version" content="2.00">
+<meta name="version" content="2.01">
 <meta name="description" content="구슬 띄우기, 물과 금속의 밀도 재기, 밀도 탑 쌓기, 소금물로 볍씨 고르기를 직접 해 보며 밀도가 물질의 특성임을 알아보는 중학교 과학 가상실험실">
 <meta property="og:title" content="송쌤과학 가상실험실 | 밀도 실험 5종 세트">
 <meta property="og:description" content="무거우면 가라앉을까요? 구슬, 물, 금속, 밀도 탑, 볍씨까지 다섯 가지 실험으로 밀도를 직접 재어 보세요.">
@@ -2353,7 +2353,7 @@ const Model = {
   CASE: { size: { wood: { m: 18, v: 25.7 }, steel: { m: 200, v: 25.7 } }, mass: { wood: { m: 50, v: 71.4 }, steel: { m: 50, v: 6.4 } } },
   WATER: 1.0,
   /* 3 금속: 부피 = 질량 ÷ 밀도. 화면에는 소수 둘째 자리까지 나타내고, 밀도는 반올림하기 전 값으로 셈한다 */
-  METAL: { al: { name: '알루미늄', d: 2.70, c: '#C2CAD3' }, fe: { name: '철', d: 7.87, c: '#77828F' }, cu: { name: '구리', d: 8.96, c: '#C6713C' }, ag: { name: '은', d: 10.49, c: '#E3E7EC' }, au: { name: '금', d: 19.32, c: '#E9B93A' } },
+  METAL: { al: { name: '알루미늄', d: 2.70, c: '#C2CAD3' }, fe: { name: '철', d: 7.87, c: '#77828F' }, cu: { name: '구리', d: 8.96, c: '#C6713C' }, ag: { name: '은', d: 10.50, c: '#E3E7EC' }, au: { name: '금', d: 19.32, c: '#E9B93A' } },
   vol: (m, d) => r2(m / d),
   /* 4 밀도 탑 */
   TOWER: {
@@ -3095,9 +3095,10 @@ const MINIS = {
   },
 };
 
-const APP_VERSION = '2.00', APP_DATE = '2026-12-27';
+const APP_VERSION = '2.01', APP_DATE = '2026-12-27';
 const UPDATES = [
-  { v: APP_VERSION, d: APP_DATE, t: ['화면을 새로 만들어 다섯 가지 실험을 왼쪽 메뉴에서 고를 수 있어요.', '구슬, 물병, 금속 조각, 액체 병, 볍씨를 손으로 끌어 실험해요.', '실험마다 기록표가 생겼고, 탐구 질문 세 개와 학습 리포트를 쓸 수 있어요.', '볍씨 고르기 화면 뒤에 봄 시골 풍경을 그려 넣었어요. 어두운 화면에서는 초저녁으로 바뀌어요.', '물에 넣으면 물이 튀고 공기 방울이 올라와요. 효과음을 넣었어요. 처음에는 꺼져 있고, 위쪽 소리 단추나 M을 누르면 켜져요.'] },
+  { v: APP_VERSION, d: APP_DATE, t: ['은의 밀도를 교과서 값인 10.50으로 맞췄어요.'] },
+  { v: '2.00', d: '2026-12-27', t: ['화면을 새로 만들어 다섯 가지 실험을 왼쪽 메뉴에서 고를 수 있어요.', '구슬, 물병, 금속 조각, 액체 병, 볍씨를 손으로 끌어 실험해요.', '실험마다 기록표가 생겼고, 탐구 질문 세 개와 학습 리포트를 쓸 수 있어요.', '볍씨 고르기 화면 뒤에 봄 시골 풍경을 그려 넣었어요. 어두운 화면에서는 초저녁으로 바뀌어요.', '물에 넣으면 물이 튀고 공기 방울이 올라와요. 효과음을 넣었어요. 처음에는 꺼져 있고, 위쪽 소리 단추나 M을 누르면 켜져요.'] },
   { v: '1.00', d: '', t: ['밀도 실험 다섯 가지를 모은 첫 판이에요.'] },
 ];
 (() => {
