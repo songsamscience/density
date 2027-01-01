@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="version" content="2.01">
+<meta name="version" content="2.10">
 <meta name="description" content="구슬 띄우기, 물과 금속의 밀도 재기, 밀도 탑 쌓기, 소금물로 볍씨 고르기를 직접 해 보며 밀도가 물질의 특성임을 알아보는 중학교 과학 가상실험실">
 <meta property="og:title" content="송쌤과학 가상실험실 | 밀도 실험 5종 세트">
 <meta property="og:description" content="무거우면 가라앉을까요? 구슬, 물, 금속, 밀도 탑, 볍씨까지 다섯 가지 실험으로 밀도를 직접 재어 보세요.">
@@ -195,7 +195,7 @@ fieldset.opts{margin:18px 0 0;padding:0;border:0}fieldset.opts legend{padding:0 
   .u8-copy{position:static}
   .toast{bottom:calc(var(--strip-h) + 14px + env(safe-area-inset-bottom))}
   .two-cols{grid-template-columns:1fr}
-  .drawer{width:100vw;height:88dvh;margin:auto 0 0;border-left:0;border-top:1px solid var(--line-1);border-radius:var(--r-3) var(--r-3) 0 0}
+  .drawer{width:100vw;max-width:none;height:88dvh;margin:auto 0 0;border-left:0;border-top:1px solid var(--line-1);border-radius:var(--r-3) var(--r-3) 0 0}
   .dialog-body{padding:16px 18px 22px}.dialog-head{padding-left:18px}
 }
 @media (max-width:360px){.brand{gap:4px}.social{width:26px}.icon-btn,.topbar .u8-fs{width:31px}.topbar{gap:6px;padding-left:8px}}
@@ -258,6 +258,13 @@ table.rec th br+*{font-weight:400}
 /* 1-3 밀도 실험 5종 세트 */
 sup{font-size:12px;line-height:0;vertical-align:.42em}
 .sup{font-size:12px}
+/* 금속의 질량-부피 그래프 */
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}.hd .u8-head{margin:0}.hd .u8-seg{flex:none}.hd .u8-seg button{min-width:56px}
+#metalGraph svg{display:block;width:100%;height:auto;overflow:visible}#metalGraph p{margin:8px 0 0}
+.mg text{font:500 13.8px var(--font-ui);fill:var(--mg-t,var(--text-2))}.mg .mg-g{stroke:var(--mg-g,var(--line-1));stroke-width:1}.mg .mg-a{stroke:var(--mg-a,var(--text-3));stroke-width:1.2;fill:none}
+.mg .mg-l{stroke:var(--mg-l,var(--text-1));stroke-width:1.8;fill:none}.mg .mg-l.one{stroke-width:1.3;stroke-dasharray:2 5;stroke-linecap:round;opacity:.75}.mg .dim{opacity:.5}
+.mg .mg-d{stroke:var(--mg-l,var(--text-1));stroke-width:1.5}.mg .mg-k{fill:none;stroke:var(--mg-a,var(--text-3));stroke-width:1}.mg text.mg-n{font-weight:700;fill:var(--mg-l,var(--text-1))}
+.mg.pr{--mg-t:#333;--mg-g:#ddd;--mg-a:#555;--mg-l:#111;display:block;width:88mm;height:auto;margin-top:6px}
 .u8-table th{line-height:1.5}.u8-table sup{vertical-align:.3em}
 .u8-tag.on-wd{fill:#2B1A0A;stroke:none;font-size:12px;font-weight:700}
 .mix{fill:#BFC58E;fill-opacity:.8}
@@ -762,8 +769,8 @@ body{letter-spacing:0;line-height:1.6;word-break:keep-all;overflow-wrap:break-wo
       <div class="u8-seg pred" id="metalPred" role="group" aria-labelledby="metalPredQ"><button type="button" data-p="up">커져요</button><button type="button" data-p="same">그대로예요</button><button type="button" data-p="down">작아져요</button></div>
       <p class="u8-say" id="metalSay" hidden></p></section>
     <section id="mystery" hidden><h3 class="u8-head">미지 물질 알아내기</h3><p>밀도를 재고 어떤 금속인지 골라 보세요.</p><div class="u8-seg pred five" id="guess" role="group" aria-label="미지 물질의 정답 고르기"></div><p class="u8-say" id="guessSay" hidden></p><button type="button" class="u8-btn quiet" id="newMys">다른 조각으로 바꾸기</button></section>
-    <section><h3 class="u8-head">기록</h3><div id="metalTable"></div></section>
-    <details><summary>부피를 재는 방법</summary><p>모양이 복잡한 금속도 물에 완전히 잠기게 넣으면 부피를 잴 수 있어요. <b>늘어난 물의 부피가 금속의 부피</b>예요. 실에 매달아 천천히 넣어야 물이 튀지 않아요.</p></details>
+    <section><div class="hd"><h3 class="u8-head">기록</h3><div class="u8-seg" id="metalSeg" role="group" aria-label="기록 보는 방법"><button type="button" data-v="tab">표</button><button type="button" data-v="gr">그래프</button></div></div><div id="metalTable"></div><div id="metalGraph" hidden></div></section>
+    <details><summary>부피를 재는 방법</summary><p>모양이 복잡한 금속도 물에 완전히 잠기게 넣으면 부피를 잴 수 있어요. <b>늘어난 부피가 금속의 부피</b>예요. 1&nbsp;mL는 1&nbsp;cm³와 같아요. 실에 매달아 천천히 넣어야 물이 튀지 않아요.</p></details>
     <details><summary>금속의 밀도 보기</summary><table class="u8-table"><thead><tr><th scope="col">금속</th><th scope="col">밀도 (g/cm<sup>3</sup>)</th></tr></thead><tbody id="metalRef"></tbody></table></details>
   </aside>
 </section>
@@ -3095,9 +3102,10 @@ const MINIS = {
   },
 };
 
-const APP_VERSION = '2.01', APP_DATE = '2026-12-27';
+const APP_VERSION = '2.10', APP_DATE = '2027-01-02';
 const UPDATES = [
-  { v: APP_VERSION, d: APP_DATE, t: ['은의 밀도를 교과서 값인 10.50으로 맞췄어요.'] },
+  { v: APP_VERSION, d: APP_DATE, t: ['금속의 밀도 기록을 질량-부피 그래프로도 볼 수 있어요. 학습 리포트에도 그래프가 들어가요.', '금속을 물에 넣으면 부피를 구하는 식이 안내 줄에 나와요.'] },
+  { v: '2.01', d: '2026-12-27', t: ['은의 밀도를 교과서 값인 10.50으로 맞췄어요.'] },
   { v: '2.00', d: '2026-12-27', t: ['화면을 새로 만들어 다섯 가지 실험을 왼쪽 메뉴에서 고를 수 있어요.', '구슬, 물병, 금속 조각, 액체 병, 볍씨를 손으로 끌어 실험해요.', '실험마다 기록표가 생겼고, 탐구 질문 세 개와 학습 리포트를 쓸 수 있어요.', '볍씨 고르기 화면 뒤에 봄 시골 풍경을 그려 넣었어요. 어두운 화면에서는 초저녁으로 바뀌어요.', '물에 넣으면 물이 튀고 공기 방울이 올라와요. 효과음을 넣었어요. 처음에는 꺼져 있고, 위쪽 소리 단추나 M을 누르면 켜져요.'] },
   { v: '1.00', d: '', t: ['밀도 실험 다섯 가지를 모은 첫 판이에요.'] },
 ];
@@ -3108,6 +3116,27 @@ const UPDATES = [
   const TIT = { ball: '뜨고 가라앉기', water: '물의 밀도', metal: '금속의 밀도', tower: '밀도 탑', seed: '볍씨 고르기' }, bat = s => (s.charCodeAt(s.length - 1) - 0xAC00) % 28 > 0;   // bat: 받침이 있나
   const rec = {}, preds = {}, tips = {}; let quest = null;
   const btn = (id, ic, s) => setH($(`#${id}Run`), icon(ic) + `<span>${s}</span>`);
+
+  /* ═══ 금속의 질량-부피 그래프 ═══ 기록한 점만 찍는다. 한 점이면 원점과 이은 점선, 두 점이 넘으면 직선. 기울기가 밀도. pr = 리포트에 넣을 그림 */
+  let mview = 'tab';
+  function metalGraph(pr) {
+    const R = rec.metal ? rec.metal.rows() : []; if (!R.length) return '';
+    const G = []; R.forEach(r => { const id = r.k + r.y; let g = G.find(q => q.id === id); if (!g) G.push(g = { id, k: r.k, d: r.d, p: [] }); g.p.push(r); });
+    const need = Math.max(...G.map(g => 200 / g.d)), XM = [20, 40, 80].find(v => v >= need) || 80, L = 40, Rt = 290, Tp = 42, B = 206, px = v => L + v / XM * (Rt - L), py = m => B - m / 200 * (B - Tp), n1 = v => v.toFixed(1), cur = X.metal.st.cur, last = R[R.length - 1];
+    const t = (x, y, s, a, c) => `<text x="${n1(x)}" y="${n1(y)}" text-anchor="${a}"${c ? ` class="${c}"` : ''}>${s}</text>`;
+    let h = [50, 100, 150, 200].map(m => `<path class="mg-g" d="M${L} ${n1(py(m))}H${Rt}"/>` + t(L - 7, py(m) + 4, m, 'end')).join('') + [1, 2, 3, 4].map(i => `<path class="mg-g" d="M${n1(px(XM * i / 4))} ${Tp}V${B}"/>` + t(px(XM * i / 4), B + 17, XM * i / 4, 'middle')).join('') + t(L - 7, B + 4, 0, 'end') + `<path class="mg-a" d="M${L} ${Tp - 6}V${B}H${Rt + 4}"/>` + t(2, 11, '질량(g)', 'start') + t(Rt + 4, B + 35, '부피(cm³)', 'end');
+    /* 이름은 위쪽 한 줄에 겹치지 않게 벌려 쓰고 직선 끝과 잇는다 */
+    const N = G.map(g => ({ g, s: g.k === 'mys' ? '미지' : MT[g.k].name, e: px(200 / g.d) })).sort((a, b) => a.e - b.e); N.forEach(q => { q.w = q.s.length * 12 + 9; q.x = q.e; });
+    for (let i = 1; i < N.length; i++) N[i].x = Math.max(N[i].x, N[i - 1].x + (N[i].w + N[i - 1].w) / 2); for (let i = N.length - 1, lim = Rt + 8; i >= 0; i--) { N[i].x = Math.min(N[i].x, lim - N[i].w / 2); lim = N[i].x - N[i].w / 2; }
+    N.forEach(q => { const g = q.g, off = !pr && g.k !== cur && N.some(o => o.g.k === cur) ? ' dim' : ''; h += `<g class="${off.trim()}"><path class="mg-l${g.p.length < 2 ? ' one' : ''}" d="M${L} ${B}L${n1(q.e)} ${Tp}"/><path class="mg-k" d="M${n1(q.e)} ${Tp - 2}L${n1(q.x)} ${Tp - 11}"/>` + t(q.x, Tp - 15, q.s, 'middle', 'mg-n') + '</g>'; });
+    N.forEach(q => q.g.p.forEach(r => { h += `<circle class="mg-d" cx="${n1(px(r.v))}" cy="${n1(py(r.m))}" r="${!pr && r === last ? 5.5 : 4.2}" fill="${r.k === 'mys' ? '#8D7DBB' : MT[r.k].c}"/>`; }));
+    return `<svg class="mg${pr ? ' pr' : ''}" viewBox="0 0 300 246" role="img" aria-label="가로는 부피, 세로는 질량인 그래프. ${N.map(q => `${q.s} 점 ${q.g.p.length}개`).join(', ')}">${h}</svg>`;
+  }
+  function graphUi() {
+    const R = rec.metal ? rec.metal.rows() : [], on = mview === 'gr'; $('#metalTable').hidden = on; $('#metalGraph').hidden = !on; press('#metalSeg button', mview); if (!on) return;
+    const n = {}; R.forEach(r => { n[r.k + r.y] = (n[r.k + r.y] || 0) + 1; }); const k = Object.keys(n), two = k.filter(q => n[q] > 1).length;
+    setH($('#metalGraph'), !R.length ? '<p class="u8-empty">아직 기록이 없어요. 질량과 부피를 재고 ‘기록하기’를 누르면 점이 찍혀요.</p>' : metalGraph() + `<p>${!two ? '같은 금속의 질량을 바꾸어 다시 재면 점이 어디에 찍힐까요?' : k.length < 2 ? '같은 금속의 점은 <b>원점을 지나는 한 직선</b> 위에 놓여요. 다른 금속도 재어 보세요.' : '같은 금속의 점은 <b>원점을 지나는 한 직선</b> 위에 놓여요. 직선이 <b>가파를수록 밀도가 커요.</b>'}</p>`);
+  }
 
   /* ═══ 화면 다섯: { st 저장할 상태, view 장면, mk 장면 만들기, put 상태 → 장면, ui 글자·단추, run 주 단추, clear 처음으로, rec 기록 } ═══ */
   const X = {
@@ -3162,7 +3191,8 @@ const UPDATES = [
         setT($('#metalVal'), ok ? this.d().toFixed(2) : '?'); setH($('#metalA'), `질량 <b>${s.gm ? s.m.toFixed(1) + ' g' : '?'}</b>`); setH($('#metalB'), `부피 <b>${s.gv ? this.vol().toFixed(2) + ' ' + C3 : '?'}</b>`);
         btn('metal', s.loc === 'cyl' ? 'reset' : 'down', s.loc === 'cyl' ? '꺼내기' : s.loc === 'scale' ? '물에 넣기' : '저울에 올리기'); $('#metalRun').disabled = busy; $('#metalRec').disabled = !ok || busy; $('#metalReset').disabled = busy || s.loc === 'home' && !s.gm && !s.gv;
         $('#mystery').hidden = s.cur !== 'mys'; $$('#guess button').forEach(b => { b.disabled = !ok; b.setAttribute('aria-pressed', String(b.dataset.v === s.guess)); }); const g = $('#guessSay'); g.hidden = !(s.guess && ok); if (!g.hidden) { const y = s.guess === s.mys; g.className = 'u8-say ' + (y ? 'ok' : 'no'); setH(g, y ? `맞아요. 밀도가 ${this.d().toFixed(2)} g/${C3}이니 ${MT[s.mys].name}${bat(MT[s.mys].name) ? '이에요' : '예요'}.` : `${MT[s.guess].name}의 밀도는 ${MT[s.guess].d.toFixed(2)} g/${C3}예요. 잰 값과 달라요.`); }
-        return busy ? '숫자가 어떻게 바뀌는지 지켜보세요.' : ok ? (mine.some(r => r.m === s.m) ? (mine.length > 1 ? '질량이 달라졌을 때 밀도도 달라졌나요?' : '질량을 바꾸어 다시 재고 밀도를 견주어 보세요.') : '늘어난 물의 부피가 금속의 부피예요. 기록해요.') : s.gm ? '이제 눈금실린더의 물에 넣어 부피를 재요.' : s.gv ? '질량도 재야 밀도를 구할 수 있어요.' : '금속을 끌어 전자저울에 올려 보세요.';
+        graphUi();
+        return busy ? '숫자가 어떻게 바뀌는지 지켜보세요.' : ok ? (mine.some(r => r.m === s.m) ? (mine.length > 1 ? '질량이 달라졌을 때 밀도도 달라졌나요?' : '질량을 바꾸어 다시 재고 밀도를 견주어 보세요.') : `늘어난 부피 ${(s.w + this.vol()).toFixed(2)} − ${s.w.toFixed(2)} = ${this.vol().toFixed(2)}\u00a0mL가 금속의 부피예요.`) : s.gm ? '이제 눈금실린더의 물에 넣어 부피를 재요.' : s.gv ? '질량도 재야 밀도를 구할 수 있어요.' : '금속을 끌어 전자저울에 올려 보세요.';
       },
       run() { if (!this.view.busy()) this.view.next(); ui('metal'); },
       clear() { Object.assign(this.st, { loc: 'home', gm: false, gv: false }); },
@@ -3239,7 +3269,7 @@ const UPDATES = [
   /* ── 이론 책자 ── */
   const THEORY = [
     ['밀도는 물질이 얼마나 빽빽한지 나타내요', 'ball', `<p class="def">물질의 질량을 부피로 나눈 값을 밀도라고 해요.</p><p>밀도 = 질량 ÷ 부피이고, 단위는 g/${C3}나 g/mL를 써요. 부피가 같을 때에는 질량이 큰 물질의 밀도가 커요. 질량이 같을 때에는 부피가 작은 물질의 밀도가 커요.</p>`],
-    ['양이 달라도 밀도는 같아요', '', '<p>온도와 압력이 일정할 때 같은 물질의 밀도는 <b>양과 관계없이 일정</b>해요. 물 50 mL의 질량은 50 g, 100 mL의 질량은 100 g이라서 밀도는 둘 다 1.00 g/mL예요.</p><p>그래서 밀도는 <b>물질의 특성</b>이고, 겉모습이 비슷한 물질을 구별하는 데 쓸 수 있어요. 밀도가 비슷한 물질끼리는 다른 특성도 함께 견주어요.</p>'],
+    ['양이 달라도 밀도는 같아요', '', '<p>온도와 압력이 일정할 때 같은 물질의 밀도는 <b>양과 관계없이 일정</b>해요. 물 50 mL의 질량은 50 g, 100 mL의 질량은 100 g이라서 밀도는 둘 다 1.00 g/mL예요.</p><p>가로를 부피, 세로를 질량으로 하여 그래프를 그리면 같은 물질의 점은 원점을 지나는 한 직선 위에 놓여요. 직선이 가파를수록 밀도가 커요.</p><p>그래서 밀도는 <b>물질의 특성</b>이고, 겉모습이 비슷한 물질을 구별하는 데 쓸 수 있어요. 밀도가 비슷한 물질끼리는 다른 특성도 함께 견주어요.</p>'],
     ['밀도가 큰 물질은 아래로, 작은 물질은 위로', 'tower', '<p>서로 섞이지 않는 액체는 밀도가 큰 것이 아래에 놓여 층을 이루어요. 물체는 액체보다 밀도가 크면 가라앉고, 작으면 떠요.</p><p>플라스틱 블록은 물보다 밀도가 작고 식용유보다 밀도가 커서 두 액체의 경계에 멈춰요.</p>'],
     ['온도와 압력에 따라 밀도가 달라져요', '', '<p>온도가 높아지면 대부분의 물질은 부피가 늘어나 밀도가 작아져요. 압력은 고체와 액체의 부피를 거의 바꾸지 못하지만, 기체의 부피는 크게 바꿔요.</p><p>그래서 밀도를 나타낼 때에는 온도를, 기체는 온도와 압력을 함께 적어요. 물이 얼어 얼음이 되면 부피가 늘어나 밀도가 작아지기 때문에 얼음은 물에 떠요.</p>'],
     ['생활에서 밀도 이용하기', 'seed', '<p>볍씨를 알맞은 소금물에 넣으면 밀도가 작은 쭉정이는 뜨고, 밀도가 큰 속이 찬 볍씨는 가라앉아요. 소금을 더 녹이면 소금물의 밀도가 커져요.</p><p>구명조끼를 입으면 사람과 조끼를 합친 전체의 밀도가 작아져 물에 뜨기 쉬워요. 잠수부는 밀도가 큰 납 벨트를 차서 전체의 밀도를 키워 물속으로 들어가요.</p>'],
@@ -3268,6 +3298,7 @@ const UPDATES = [
   $('#metalPop').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || X.metal.view.busy()) return; X.metal.pick(b.dataset.v); touched('metal'); const o = $('[data-pop="metalPop"]'); o.click(); o.focus({ preventScroll: true }); });
   $('#guess').innerHTML = MK.map(k => `<button type="button" data-v="${k}">${MT[k].name}</button>`).join(''); $('#guess').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; X.metal.st.guess = b.dataset.v; save('metal'); ui('metal'); });
   $('#newMys').addEventListener('click', () => { const s = X.metal.st, l = MK.filter(k => k !== s.mys); if (X.metal.view.busy()) return; X.metal.past = []; Object.assign(s, { mys: l[Math.floor(Math.random() * l.length)], guess: null, gm: false, gv: false, loc: 'home' }); X.metal.put(); save('metal'); ui('metal'); toast('다른 조각으로 바꾸었어요. 밀도를 다시 재어 보세요.'); });
+  mview = store.get('mview', 'tab') === 'gr' ? 'gr' : 'tab'; $('#metalSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; mview = b.dataset.v; store.set('mview', mview); graphUi(); });
   $('#metalRef').innerHTML = MK.map(k => `<tr><td>${MT[k].name}</td><td class="num">${MT[k].d.toFixed(2)}</td></tr>`).join('');
   $('#towerDens').addEventListener('change', e => { X.tower.st.dens = e.target.checked; if (X.tower.view) X.tower.view.values(e.target.checked); save('tower'); });
   [['figGood', true], ['figBad', false]].forEach(([i, g]) => { const s = Glass.E('svg', { viewBox: '-7 -3.500 14 7', 'aria-hidden': 'true' }, $('#' + i)); Kit.seed(s, g); });
@@ -3301,7 +3332,7 @@ const UPDATES = [
   quest = Quest.create({ mount: $('#screen-quiz'), questions: QUESTIONS, minis: MINIS, onProgress: (n, k) => SS.tabBadge('quiz', n ? `${n}/${k}` : ''), onReport: SS.openReport });
   const blank = n => '<td></td>'.repeat(n);
   Report.init({ title: '밀도 실험 5종 세트', file: '밀도실험5종세트', quest,
-    records: IDS.map(id => ({ label: `${TIT[id]} 기록표`, title: { ball: '두 구슬의 질량, 부피, 밀도와 뜨고 가라앉은 결과', water: '물의 양에 따른 질량과 밀도', metal: '금속의 질량, 부피, 밀도', tower: '밀도 탑에 넣은 순서와 층의 순서', seed: '소금물의 밀도에 따라 뜬 볍씨의 수' }[id], has: () => rec[id].rows().length > 0, html: () => rec[id].printHtml() })),
+    records: IDS.map(id => ({ label: `${TIT[id]} 기록표`, title: { ball: '두 구슬의 질량, 부피, 밀도와 뜨고 가라앉은 결과', water: '물의 양에 따른 질량과 밀도', metal: '금속의 질량, 부피, 밀도', tower: '밀도 탑에 넣은 순서와 층의 순서', seed: '소금물의 밀도에 따라 뜬 볍씨의 수' }[id], has: () => rec[id].rows().length > 0, html: () => rec[id].printHtml() + (id === 'metal' ? metalGraph(true) : '') })),
     worksheet: { sections: [
       { title: '뜨고 가라앉기', html: `<table class="pv-t ws"><thead><tr><th>구슬</th><th>질량(g)</th><th>부피(${C3})</th><th>밀도(g/${C3})</th><th>결과</th></tr></thead><tbody><tr><td>나무(크기가 같음)</td>${blank(4)}</tr><tr><td>쇠(크기가 같음)</td>${blank(4)}</tr><tr><td>나무(질량이 같음)</td>${blank(4)}</tr><tr><td>쇠(질량이 같음)</td>${blank(4)}</tr></tbody></table>` },
       { title: '물과 금속의 밀도', html: `<table class="pv-t ws"><thead><tr><th>물질</th><th>질량(g)</th><th>부피(${C3})</th><th>밀도(g/${C3})</th></tr></thead><tbody>${['물 50 mL', '물 100 mL', '알루미늄 50 g', '알루미늄 100 g', '철 50 g'].map(n => `<tr><td>${n}</td>${blank(3)}</tr>`).join('')}</tbody></table>` },
